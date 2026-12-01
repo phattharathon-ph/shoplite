@@ -1,0 +1,30 @@
+# INC-104: ระบบที่ "เคยทำงาน" ก่อน freelance คนเก่าจะแก้ครั้งสุดท้าย
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [backend]
+    depends_on: [api]
+
+  api:
+    image: python:3.12-alpine
+    command: ["python", "/srv/api.py"]
+    volumes:
+      - ./api/api.py:/srv/api.py:ro
+    networks: [backend]
+
+  dns:
+    image: coredns/coredns:1.11.3
+    command: ["-conf", "/etc/coredns/Corefile"]
+    volumes:
+      - ./dns:/etc/coredns:ro
+    ports:
+      - "127.0.0.1:5353:53/udp"
+    networks: [backend]
+
+networks:
+  frontend:
+  backend:

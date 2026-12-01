@@ -1,0 +1,12 @@
+$ORIGIN shoplite.internal.
+$TTL 300
+@       IN SOA  ns1.shoplite.internal. admin.shoplite.internal. 2026111401 3600 600 86400 300
+@       IN NS   ns1
+ns1     IN A    10.20.0.53
+gateway IN A    10.20.0.10
+api     IN A    10.20.0.21
+db      IN A    10.20.0.31
+pay     IN CNAME api
+mail    IN MX 10 mx1
+mx1     IN A    10.20.0.40
+_meta   IN TXT  "maintenance-window=sun-02:00-04:00 owner=ops-team"

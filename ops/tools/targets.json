@@ -1,0 +1,6 @@
+{
+	"targets": [
+		{"name": "shop-api", "url": "http://localhost:8000/healthz", "expect_status": 200},
+		{"name": "old-page", "url": "http://localhost:8000/legacy", "expect_status": 404}
+	]
+}
