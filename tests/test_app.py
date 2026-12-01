@@ -45,3 +45,9 @@ def test_metrics(client):
     client.get("/healthz")
     body = client.get("/metrics").get_data(as_text=True)
     assert "http_requests_total" in body
+
+
+def test_header_version(client):
+    from app import APP_VERSION
+
+    assert client.get("/readyz").headers["X-App-Version"] == APP_VERSION
