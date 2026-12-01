@@ -96,6 +96,7 @@ def create_app():
                     "remote_addr": request.headers.get("X-Forwarded-For", request.remote_addr),
                 },
             )
+        response.headers["X-App-Version"] = APP_VERSION
         return response
 
     @app.errorhandler(Exception)
